@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رصيد — برنامج محاسبي كامل على Excel، 28 ورقة مترابطة</title>
+<meta name="description" content="برنامج محاسبي متكامل في ملف Excel واحد: 28 ورقة مترابطة، عربي من اليمين للشمال، يعمل على Excel 2010 وأحدث ومن غير ماكرو. فهرس، لوحة تحكم، دليل حسابات، قيود، دفتر أستاذ، ميزان، ميزانية، ضريبة، فواتير، مخزون، رواتب. 20 دولارًا عبر خمسات.">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="رصيد">
+<meta property="og:title" content="رصيد — برنامج محاسبي كامل على Excel، 28 ورقة مترابطة">
+<meta property="og:description" content="دليل حسابات وقيود ودفتر أستاذ وميزان وميزانية وفواتير ومخزون ورواتب في ملف Excel واحد، عربي ومن غير ماكرو. 20 دولارًا عبر خمسات.">
+<meta property="og:url" content="https://bayomi924-del.github.io/raseed/">
+<link rel="canonical" href="https://bayomi924-del.github.io/raseed/">
+<meta property="og:image" content="https://bayomi924-del.github.io/raseed/icon.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="1024">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://bayomi924-del.github.io/raseed/icon.png">
+<style>
+  :root{
+    --ink:#131C28;
+    --ink-soft:#46566B;
+    --line:#E1E7F0;
+    --bg:#FBFCFE;
+    --card:#ffffff;
+    --navy:#12304F;
+    --navy-soft:#EAF0F7;
+    --gold:#9A7420;
+    --gold-2:#C39A3C;
+    --gold-soft:#FBF4E4;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Segoe UI","Noto Naskh Arabic","Traditional Arabic",Tahoma,Arial,sans-serif;
+    font-size:17px;line-height:1.8;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  header{border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px}
+  .mark{width:34px;height:34px;border-radius:9px;background:var(--navy);color:var(--gold-2);
+    display:grid;place-items:center;font-size:19px;font-weight:700;line-height:1;padding-bottom:2px}
+  .brand small{display:block;font-weight:400;color:var(--ink-soft);font-size:12.5px;letter-spacing:0;line-height:1.4}
+  nav a{color:var(--ink-soft);text-decoration:none;font-size:14.5px;margin-inline-start:18px}
+  nav a:hover{color:var(--navy)}
+  .hero{padding:52px 0 34px}
+  h1{font-size:clamp(27px,5vw,42px);line-height:1.35;margin:0 0 18px;letter-spacing:-.01em}
+  h1 span{color:var(--navy)}
+  .lede{font-size:clamp(17px,2.3vw,19.5px);color:var(--ink-soft);margin:0 0 26px;max-width:44em}
+  .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+  .cta{display:inline-block;background:var(--navy);color:#fff;text-decoration:none;font-weight:600;
+    padding:13px 24px;border-radius:10px;font-size:16.5px}
+  .cta:hover{background:#0d2540}
+  .cta.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+  .cta.ghost:hover{border-color:var(--navy);background:#fff}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;list-style:none;padding:0;margin:0}
+  .chips li{background:var(--navy-soft);color:#1d3d5f;border-radius:999px;padding:5px 13px;font-size:13.5px}
+  section{padding:44px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(22px,3.4vw,29px);margin:0 0 8px;letter-spacing:-.01em}
+  .sub{color:var(--ink-soft);margin:0 0 26px;max-width:44em}
+  .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  figure{margin:0}
+  .slot{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+  .slot .ph{aspect-ratio:16/10;background:
+      linear-gradient(135deg,#f4f7fb 0%,#eef2f8 100%);
+    display:grid;place-items:center;border-bottom:1px solid var(--line)}
+  .slot .ph span{color:#93a1b5;font-size:13.5px}
+  .slot figcaption{padding:9px 12px;font-size:13.5px;color:var(--ink-soft);background:#fff}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+  .card h3{margin:0 0 6px;font-size:17.5px;color:var(--navy)}
+  .card p{margin:0;color:var(--ink-soft);font-size:15.5px;line-height:1.75}
+  .steps{list-style:none;padding:0;margin:0;display:grid;gap:12px;counter-reset:s}
+  .steps li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px 14px 16px;
+    display:flex;gap:12px;align-items:flex-start}
+  .steps .n{flex:0 0 26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;
+    display:grid;place-items:center;font-size:13.5px;font-weight:700;margin-top:4px}
+  .steps b{display:block;margin-bottom:2px}
+  .steps span.t{color:var(--ink-soft);font-size:15.5px}
+  .price{display:flex;gap:26px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line);
+    border-radius:14px;padding:24px 26px}
+  .amount{font-size:46px;font-weight:700;color:var(--navy);line-height:1}
+  .amount small{font-size:17px;font-weight:500;color:var(--ink-soft);display:block;margin-top:6px}
+  .price ul{list-style:none;margin:0;padding:0;color:var(--ink-soft);font-size:15.5px}
+  .price li{margin-bottom:6px}
+  .price li::before{content:"✓";color:var(--gold);font-weight:700;margin-inline-end:8px}
+  .contact{background:var(--navy);color:#fff;border-radius:14px;padding:26px}
+  .contact h2{color:#fff;margin-bottom:6px}
+  .contact p{color:#c8d5e4;margin:0 0 18px}
+  .contact a{color:#fff}
+  .links{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+  .links li{background:rgba(255,255,255,.08);border-radius:10px;padding:11px 14px;font-size:15.5px}
+  .links b{color:#e9c877;font-weight:600;margin-inline-end:8px}
+  a{color:var(--navy)}
+  footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--ink-soft);font-size:14px}
+  @media (max-width:640px){
+    nav{display:none}
+    .hero{padding:34px 0 24px}
+    .price{padding:20px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap top">
+    <div class="brand">
+      <span class="mark">ر</span>
+      <span>رصيد<small>برنامج محاسبي على Excel</small></span>
+    </div>
+    <nav>
+      <a href="#what">بيعمل إيه</a>
+      <a href="#modules">الوحدات</a>
+      <a href="#delivery">اللي بيوصلك</a>
+      <a href="#price">السعر</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap hero">
+  <h1>برنامج محاسبي كامل في ملف <span>Excel</span> واحد — 28 ورقة مترابطة</h1>
+  <p class="lede">
+    دليل الحسابات والقيود ودفتر الأستاذ وميزان المراجعة وقائمة الدخل والميزانية والفواتير والمخزون والرواتب،
+    كله في ملف واحد بدل ما تلف بين خمس ملفات. تكتب القيد مرة، والترحيل بيحصل لوحده، والميزان بيقفل،
+    والميزانية فرقها صفر. عربي من اليمين للشمال، يفتح على Excel 2010 وأحدث، ومن غير ماكرو.
+  </p>
+  <div class="ctas">
+    <a class="cta" href="https://khamsat.com/business/erp/4515482" target="_blank" rel="noopener">اطلبه من خمسات</a>
+    <a class="cta ghost" href="https://t.me/ahmedbayomi1999" target="_blank" rel="noopener">كلّمني على تيليجرام</a>
+  </div>
+  <ul class="chips">
+    <li>28 ورقة مترابطة</li>
+    <li>عربي RTL</li>
+    <li>Excel 2010 وأحدث</li>
+    <li>من غير ماكرو</li>
+    <li>دليل استخدام PDF بالعربي</li>
+    <li>تخصيص باسم منشأتك</li>
+  </ul>
+</div>
+
+<section id="shots">
+  <div class="wrap">
+    <h2>من شاشات البرنامج</h2>
+    <p class="sub">ورقات الملف زي ما بتفتح عندك: لوحة التحكم، والفهرس، والفواتير، والميزان.</p>
+    <div class="shots">
+      <figure class="slot">
+        <div class="ph"><span>لوحة التحكم — 6 مؤشرات و3 رسوم بيانية</span></div>
+        <figcaption>لوحة التحكم: الإيرادات والمصروفات وصافي الربح والتحصيلات والمخزون، ورسوم من نفس القيود.</figcaption>
+      </figure>
+      <figure class="slot">
+        <div class="ph"><span>الفهرس — لينك لكل وحدة</span></div>
+        <figcaption>الفهرس: أول ورقة في الملف، تدوس على أي وحدة توديك لورقتها على طول.</figcaption>
+      </figure>
+      <figure class="slot">
+        <div class="ph"><span>فواتير البيع والضريبة</span></div>
+        <figcaption>فواتير البيع: الصنف والكمية والسعر والضريبة والإجمالي والمدفوع والمتبقي.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="what">
+  <div class="wrap">
+    <h2>بيعمل إيه للمحاسب</h2>
+    <p class="sub">مش ملف إكسل فيه جداول وخلاص. الشغل المحاسبي نفسه هو اللي متوصّل ببعضه.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>الفهرس بيوصلك لأي وحدة في دوسة</h3>
+        <p>أول ورقة في الملف فهرس بلينكات: تدوس على «دفتر الأستاذ» أو «المخزون» أو «الرواتب» تفتح على الورقة نفسها، مش تدور بين 28 تاب.</p>
+      </div>
+      <div class="card">
+        <h3>القيد بيرحّل لوحده</h3>
+        <p>بتكتب القيد مرة في ورقة القيود. دفتر الأستاذ والميزان وقائمة الدخل والميزانية بيقروا من نفس القيد، فمفيش رقم بتكتبه مرتين.</p>
+      </div>
+      <div class="card">
+        <h3>الميزان بيقفل والميزانية فرقها صفر</h3>
+        <p>ميزان المراجعة بيجمع المدين والدائن لكل حساب، والميزانية بتتقفل على نفس الأرقام، والفرق بيظهر صفر قدامك في الورقة.</p>
+      </div>
+      <div class="card">
+        <h3>الفاتورة والمخزون والضريبة مع بعض</h3>
+        <p>فاتورة البيع بتسجل ضريبة المخرجات وبتخرج الصنف من المخزون، وفاتورة الشراء بتسجل ضريبة المدخلات، والإقرار الضريبي بيجمع الاتنين ويطلع الصافي.</p>
+      </div>
+      <div class="card">
+        <h3>أعمار الديون والأقساط في نفس الملف</h3>
+        <p>أرصدة العملاء بتتقسم على 0–30 و31–60 و61–90 وأكتر من 90 يوم، والأقساط المستحقة والتحصيلات ليها ورقة لوحدها.</p>
+      </div>
+      <div class="card">
+        <h3>مراكز التكلفة والفروع</h3>
+        <p>كل قيد بيتسجل عليه مركز تكلفة وفرع، فتقدر تطلع إيراد ومصروف كل فرع وكل مركز من غير ملف تاني.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="modules">
+  <div class="wrap">
+    <h2>اللي جوه الملف</h2>
+    <p class="sub">28 ورقة مترابطة. دي الوحدات اللي بتشتغل عليها:</p>
+    <div class="grid">
+      <div class="card">
+        <h3>الحسابات والقيود</h3>
+        <p>دليل حسابات · قيود يومية · دفتر أستاذ · ميزان مراجعة</p>
+      </div>
+      <div class="card">
+        <h3>التقارير</h3>
+        <p>قائمة دخل · ميزانية · ضريبة · أعمار ديون · مراكز تكلفة · فروع</p>
+      </div>
+      <div class="card">
+        <h3>البيع والتحصيل</h3>
+        <p>فواتير بيع ومرتجعات · عملاء · عروض وقوائم أسعار · أقساط وتحصيلات</p>
+      </div>
+      <div class="card">
+        <h3>الشراء والمخزون</h3>
+        <p>فواتير شراء · موردون · مخزون · تالف</p>
+      </div>
+      <div class="card">
+        <h3>الموارد والصلاحيات</h3>
+        <p>رواتب · أصول ثابتة · صلاحيات</p>
+      </div>
+      <div class="card">
+        <h3>لوحة التحكم</h3>
+        <p>6 مؤشرات و3 رسوم بيانية بتتحدث من نفس القيود، من غير أي ماكرو.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="delivery">
+  <div class="wrap">
+    <h2>اللي بيوصلك</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>ملف البرنامج (28 ورقة)</h3>
+        <p>مخصص باسم منشأتك والعملة والسنة المالية اللي تحددها.</p>
+      </div>
+      <div class="card">
+        <h3>دليل استخدام بالعربي (PDF)</h3>
+        <p>فيه شرح كل وحدة، وطريقة مسح البيانات التجريبية والبدء ببياناتك.</p>
+      </div>
+      <div class="card">
+        <h3>بيانات تجريبية جاهزة</h3>
+        <p>الملف جاي ببيانات شركة من يوليو لديسمبر، تشوف بيها التقارير شغالة قبل ما تدخل بياناتك.</p>
+      </div>
+      <div class="card">
+        <h3>متابعة 7 أيام</h3>
+        <p>أي سؤال في التشغيل أو في أول شهر قيود، بتسأل وترجع للشغل.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>طلبه إزاي</h2>
+    <ol class="steps">
+      <li><span class="n">1</span><div><b>ابعت الطلب من خمسات</b><span class="t">أو كلّمني على تيليجرام لو عندك سؤال قبل الطلب.</span></div></li>
+      <li><span class="n">2</span><div><b>ابعت بيانات التخصيص</b><span class="t">اسم المنشأة والنشاط والعملة ونسبة الضريبة.</span></div></li>
+      <li><span class="n">3</span><div><b>تستلم الملف والدليل</b><span class="t">التسليم ثلاثة أيام، والدفع عبر خمسات.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="price">
+  <div class="wrap">
+    <h2>السعر</h2>
+    <p class="sub">سعر واحد للملف كامل، والدفع عبر خمسات.</p>
+    <div class="price">
+      <div class="amount">20<small>دولارًا أمريكيًا</small></div>
+      <ul>
+        <li>الملف كامل: 28 ورقة مترابطة</li>
+        <li>تخصيص اسم المنشأة والعملة والسنة المالية</li>
+        <li>دليل استخدام بالعربي + بيانات تجريبية</li>
+        <li>متابعة 7 أيام بعد التسليم</li>
+        <li>الدفع عبر خمسات</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <h2>اطلبه أو اسأل عنه</h2>
+      <p>ابعت اسم منشأتك ونشاطك ونسبة الضريبة، وهنبعتلك طريقة الطلب على خمسات.</p>
+      <ul class="links">
+        <li><b>خمسات</b><a href="https://khamsat.com/business/erp/4515482" target="_blank" rel="noopener">khamsat.com/business/erp/4515482</a></li>
+        <li><b>تيليجرام</b><a href="https://t.me/ahmedbayomi1999" target="_blank" rel="noopener">t.me/ahmedbayomi1999</a></li>
+        <li><b>إيميل</b><a href="mailto:bayomi924@gmail.com?subject=%D8%B7%D9%84%D8%A8%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D8%B1%D8%B5%D9%8A%D8%AF">bayomi924@gmail.com</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    رصيد — برنامج محاسبي على Excel · أحمد بيومي، أدوات مصر · 2026 ·
+    <a href="mailto:bayomi924@gmail.com">bayomi924@gmail.com</a> ·
+    <a href="https://t.me/ahmedbayomi1999" target="_blank" rel="noopener">تيليجرام</a>
+  </div>
+</footer>
+
+</body>
+</html>
